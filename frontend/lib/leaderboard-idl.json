@@ -1,0 +1,600 @@
+{
+  "address": "9SR8kkfgyGKyn75LxnPkCJrSAnkhSWpyhxL2pBjmYtZ4",
+  "metadata": {
+    "name": "leaderboard",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "close_player_score",
+      "docs": [
+        "Close player score account and reclaim rent"
+      ],
+      "discriminator": [
+        59,
+        178,
+        63,
+        136,
+        5,
+        204,
+        44,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "player_score",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114,
+                  95,
+                  115,
+                  99,
+                  111,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              },
+              {
+                "kind": "account",
+                "path": "player_score.leaderboard_id",
+                "account": "PlayerScore"
+              }
+            ]
+          }
+        },
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "player_score"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_leaderboard",
+      "docs": [
+        "Initialize a new leaderboard",
+        "",
+        "# Arguments",
+        "* `leaderboard_id` - Unique identifier (max 32 bytes)",
+        "* `max_entries` - Maximum number of top entries to store (1-10000)"
+      ],
+      "discriminator": [
+        47,
+        23,
+        34,
+        39,
+        46,
+        108,
+        91,
+        176
+      ],
+      "accounts": [
+        {
+          "name": "leaderboard",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  97,
+                  100,
+                  101,
+                  114,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "leaderboard_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "leaderboard_id",
+          "type": "string"
+        },
+        {
+          "name": "max_entries",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "submit_score",
+      "docs": [
+        "Submit a score for a player",
+        "",
+        "# Arguments",
+        "* `score` - Score value (must be > 0)",
+        "* `metadata` - Game-specific metadata (32 bytes)"
+      ],
+      "discriminator": [
+        212,
+        128,
+        45,
+        22,
+        112,
+        82,
+        85,
+        235
+      ],
+      "accounts": [
+        {
+          "name": "leaderboard",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  97,
+                  100,
+                  101,
+                  114,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "leaderboard.leaderboard_id",
+                "account": "Leaderboard"
+              }
+            ]
+          }
+        },
+        {
+          "name": "player_score",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114,
+                  95,
+                  115,
+                  99,
+                  111,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              },
+              {
+                "kind": "account",
+                "path": "leaderboard.leaderboard_id",
+                "account": "Leaderboard"
+              }
+            ]
+          }
+        },
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "score",
+          "type": "u64"
+        },
+        {
+          "name": "metadata",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_leaderboard",
+      "docs": [
+        "Update leaderboard settings (admin only)",
+        "",
+        "# Arguments",
+        "* `new_max_entries` - New maximum entries (optional)"
+      ],
+      "discriminator": [
+        72,
+        95,
+        102,
+        32,
+        118,
+        158,
+        247,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "leaderboard",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  97,
+                  100,
+                  101,
+                  114,
+                  98,
+                  111,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "leaderboard.leaderboard_id",
+                "account": "Leaderboard"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "leaderboard"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "new_max_entries",
+          "type": {
+            "option": "u16"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Leaderboard",
+      "discriminator": [
+        247,
+        186,
+        238,
+        243,
+        194,
+        30,
+        9,
+        36
+      ]
+    },
+    {
+      "name": "PlayerScore",
+      "discriminator": [
+        9,
+        136,
+        69,
+        222,
+        93,
+        178,
+        186,
+        241
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "MathOverflow",
+      "msg": "Math overflow occurred during calculation"
+    },
+    {
+      "code": 6001,
+      "name": "LeaderboardIdTooLong",
+      "msg": "Leaderboard ID too long (max 32 bytes)"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidMaxEntries",
+      "msg": "Max entries must be between 1 and 10000"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidScore",
+      "msg": "Score cannot be zero"
+    },
+    {
+      "code": 6004,
+      "name": "Unauthorized",
+      "msg": "Unauthorized: only authority can perform this action"
+    }
+  ],
+  "types": [
+    {
+      "name": "Leaderboard",
+      "docs": [
+        "Leaderboard account - stores top N scores in sorted descending order"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "docs": [
+              "Authority that can manage the leaderboard (admin features)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "leaderboard_id",
+            "docs": [
+              "Unique identifier for this leaderboard (e.g., \"daily\", \"weekly\", \"game1\")",
+              "Max 32 bytes"
+            ],
+            "type": "string"
+          },
+          {
+            "name": "max_entries",
+            "docs": [
+              "Maximum number of top entries to store"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "current_entries",
+            "docs": [
+              "Current number of entries (can be less than max_entries)"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "min_score",
+            "docs": [
+              "Minimum score to enter this leaderboard (optimization for quick rejection)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_submissions",
+            "docs": [
+              "Total submissions received (for analytics)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "last_updated",
+            "docs": [
+              "Timestamp of last update"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "entries",
+            "docs": [
+              "Top N entries sorted by score (descending)"
+            ],
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "LeaderboardEntry"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "LeaderboardEntry",
+      "docs": [
+        "Individual entry in the leaderboard"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "player",
+            "docs": [
+              "Player's public key"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "score",
+            "docs": [
+              "Score achieved"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "docs": [
+              "Timestamp when this score was submitted"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "metadata",
+            "docs": [
+              "Metadata (e.g., level, game mode) - 32 bytes for game-specific data"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PlayerScore",
+      "docs": [
+        "PlayerScore account - individual player statistics per leaderboard"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "player",
+            "docs": [
+              "Player's public key"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "leaderboard_id",
+            "docs": [
+              "Associated leaderboard ID"
+            ],
+            "type": "string"
+          },
+          {
+            "name": "best_score",
+            "docs": [
+              "Best score achieved by this player"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_submissions",
+            "docs": [
+              "Total number of submissions by this player"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "average_score",
+            "docs": [
+              "Average score (for analytics)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "first_submission",
+            "docs": [
+              "First submission timestamp"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "last_submission",
+            "docs": [
+              "Last submission timestamp"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "recent_scores",
+            "docs": [
+              "Recent scores history (last 10 scores, circular buffer)"
+            ],
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "ScoreRecord"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ScoreRecord",
+      "docs": [
+        "Individual score record for player history"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "score",
+            "docs": [
+              "Score achieved"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "docs": [
+              "Timestamp of submission"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "metadata",
+            "docs": [
+              "Metadata for this score"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import { getLeaderboardPDA, getPlayerScorePDA } from '../lib/pda';
 import { useTextScramble } from './hooks/useTextScramble';
 
 // Import IDL
-import idl from '../target/idl/leaderboard.json';
+import idl from '../lib/leaderboard-idl.json';
 
 export default function LeaderboardApp() {
   const { connection } = useConnection();
