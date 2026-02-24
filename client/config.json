@@ -1,0 +1,10 @@
+{
+  "devnet": {
+    "rpcUrl": "https://api.devnet.solana.com",
+    "programId": "9SR8kkfgyGKyn75LxnPkCJrSAnkhSWpyhxL2pBjmYtZ4"
+  },
+  "mainnet": {
+    "rpcUrl": "https://api.mainnet-beta.solana.com",
+    "programId": "UPDATE_AFTER_MAINNET_DEPLOYMENT"
+  }
+}
